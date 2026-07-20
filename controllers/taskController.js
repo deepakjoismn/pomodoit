@@ -1,17 +1,18 @@
 import { receiveMessageOnPort } from "node:worker_threads";
-import { getTaskList, addNewTask } from "../services/taskService.js";
+import {    getTaskList, 
+            addNewTask,
+            updateExistingTask,
+            deleteTask 
+        } from "../services/taskService.ts";
 
 export function getAllTasks(request, response) {
     const tasks = getTaskList();
-    
     response.json(tasks);
 }
 
 export function createNewTask(request, response) {
     try {
-        const newTask = request.body.desc;
-        console.log("New task: ", newTask);
-        addNewTask(newTask);
+        const newTask = addNewTask(request.body);
         response.status(201).json(newTask);
     }
     catch(error) {
@@ -20,4 +21,17 @@ export function createNewTask(request, response) {
         });
     };
 
+}
+
+export function updateTask (request, response) {
+    try {
+        const task = request.body;
+        const updatedTask = updateExistingTask(task);
+        response.status(201).json(updatedTask);
+    }
+    catch(error) {
+        return response.status(400).json({
+            errorMessage: error.message
+        });
+    };
 }
