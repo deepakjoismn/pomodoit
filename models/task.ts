@@ -1,5 +1,16 @@
 export interface Task {
-    desc: string; // mandatory
-    id?: string; // optional
-    completed?: boolean; // optional
+    id: string;
+    desc: string;
+    completed: boolean;
+}
+
+export interface CreateTaskInput {
+    desc: string;
+    completed?: boolean;
+}
+
+export interface UpdateTaskInput {
+    id: string;
+    desc?: string;
+    completed?: boolean;
 }
