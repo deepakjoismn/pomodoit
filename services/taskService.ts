@@ -29,7 +29,11 @@ export function updateExistingTask(updatedTask: Task) : Task | undefined {
     return obj;
 }
 
-export function deleteTask(id: string) {
+export function deleteExistingTask(id: string) {
     let index = tasks.findIndex(task => task.id === id);
-    tasks.splice(index, 1);
+    let deletedObj : Task[] = [];
+    if(index !== -1) {
+        deletedObj = tasks.splice(index, 1);
+    }
+    return deletedObj;
 }

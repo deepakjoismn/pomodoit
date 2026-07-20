@@ -2,7 +2,7 @@ import { receiveMessageOnPort } from "node:worker_threads";
 import {    getTaskList, 
             addNewTask,
             updateExistingTask,
-            deleteTask 
+            deleteExistingTask 
         } from "../services/taskService.ts";
 
 export function getAllTasks(request, response) {
@@ -34,4 +34,22 @@ export function updateTask (request, response) {
             errorMessage: error.message
         });
     };
+}
+
+export function deleteTask (request, response) {
+    try {
+        const taskId = request.body.id;
+        const deletedTask = deleteExistingTask(taskId);
+        if(deletedTask.length > 0) {
+            response.status(200).json(deletedTask);
+        }
+        else {
+            response.status(404);
+        }
+    }
+    catch (error) {
+        return response.status(400).json({
+            errorMessage: error.message
+        });
+    }
 }

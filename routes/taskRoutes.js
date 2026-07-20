@@ -3,12 +3,14 @@ import { Router } from "express";
 
 import {    getAllTasks, 
             createNewTask,
-            updateTask } from "../controllers/taskController.js";
+            updateTask,
+            deleteTask } from "../controllers/taskController.js";
 
 const router = Router();
 
 router.get("/", getAllTasks);
 router.post("/", createNewTask);
-router.put("/", updateTask)
+router.put("/", updateTask);
+router.delete("/", deleteTask)
 
 export default router;
