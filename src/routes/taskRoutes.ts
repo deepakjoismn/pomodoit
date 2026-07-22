@@ -1,11 +1,9 @@
-
 import { Router } from "express";
-
 import {
-    getAllTasks,
     createNewTask,
-    updateTask,
     deleteTask,
+    getAllTasks,
+    updateTask,
 } from "../controllers/taskController.js";
 
 const router = Router();

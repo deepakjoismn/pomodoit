@@ -5,20 +5,31 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "dev": "nodemon src/server.js",
-    "start": "node src/server.js",
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc",
+    "start": "node dist/server.js",
     "lint": "eslint .",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "postinstall": "prisma generate",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@prisma/adapter-pg": "^7.9.0",
+    "@prisma/client": "^7.9.0",
     "dotenv": "^17.4.2",
     "express": "^5.2.1",
-    "uuid": "^14.0.1"
+    "pg": "^8.22.0"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.1.1",
+    "@types/pg": "^8.20.0",
     "eslint": "^10.7.0",
-    "nodemon": "^3.1.14",
     "prettier": "^3.9.5",
+    "prisma": "^7.9.0",
+    "tsx": "^4.21.0",
+    "typescript": "^7.0.2",
     "vitest": "^4.1.10"
   }
 }
